@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Voice AI Agent — Appointment Reminder & Confirmation Dashboard. Trigger outbound calls and track their status in real-time.">
+    <title>Voice AI Agent — Appointment Reminder</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📞</text></svg>">
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="app-logo">
+                <div class="logo-icon">📞</div>
+                <h1 class="app-title">Voice AI Agent</h1>
+            </div>
+            <p class="app-subtitle">Appointment Reminder &amp; Confirmation System</p>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+
+            <!-- Left Column: Trigger Call Form -->
+            <div class="glass-card" id="form-card">
+                <div class="card-header">
+                    <div class="card-icon blue">🩺</div>
+                    <h2 class="card-title">New Outbound Call</h2>
+                </div>
+
+                <form id="call-form" autocomplete="off">
+                    <div class="form-group">
+                        <label class="form-label" for="patient-name">Patient Name</label>
+                        <input class="form-input" type="text" id="patient-name" name="patient_name"
+                               placeholder="e.g. John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="phone-number">Phone Number (E.164)</label>
+                        <input class="form-input" type="tel" id="phone-number" name="phone_number"
+                               placeholder="e.g. +11234567890" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="doctor-name">Doctor Name</label>
+                        <input class="form-input" type="text" id="doctor-name" name="doctor_name"
+                               placeholder="e.g. Smith" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="appointment-type">Appointment Type</label>
+                        <select class="form-select" id="appointment-type" name="appointment_type" required>
+                            <option value="">Select type...</option>
+                            <option value="General Checkup">General Checkup</option>
+                            <option value="Follow-up Visit">Follow-up Visit</option>
+                            <option value="Dental Cleaning">Dental Cleaning</option>
+                            <option value="Eye Exam">Eye Exam</option>
+                            <option value="Physical Therapy">Physical Therapy</option>
+                            <option value="Lab Work">Lab Work</option>
+                            <option value="Vaccination">Vaccination</option>
+                            <option value="Specialist Consultation">Specialist Consultation</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="appointment-date">Date</label>
+                            <input class="form-input" type="date" id="appointment-date" name="appointment_date" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="appointment-time">Time</label>
+                            <input class="form-input" type="time" id="appointment-time" name="appointment_time" required>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit" id="call-btn">
+                        <span class="btn-icon">📞</span>
+                        <span id="call-btn-text">Place Call</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Column: Call Status -->
+            <div class="glass-card status-panel" id="status-panel">
+                <div class="card-header">
+                    <div class="card-icon teal">📊</div>
+                    <h2 class="card-title">Call Status</h2>
+                </div>
+
+                <div id="call-status-container">
+                    <div class="status-empty" id="status-empty">
+                        <div class="status-empty-icon">📡</div>
+                        <p>No calls placed yet.<br>Fill in the form and place a call to get started.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
